@@ -1,26 +1,20 @@
 class TwoSum:
-    def n_squared_algorithm(self, nums: list[int], target: int) -> list[int] | None:
-        for i in range(len(nums)):
-            for j in range(i + 1, len(nums)):
-                if nums[i] + nums[j] == target:
-                    # Solution found.
-                    return [i, j]
+    def get_match_indices(self, nums: list[int], target: int) -> None | list[int]:
+        # When a solution exist at indices i and j, we have this relation:
+        # nums[i] + nums[j] == target. So we can find nums[i] from nums[j]
+        # and vice versa. We can say nums[i] and nums[j] sort of complement
+        # each other.
 
-        # No solution found.
-        return None
-
-    def n_algorithm(self, nums: list[int], target: int) -> list[int] | None:
         complements: dict[int, int] = {}
 
-        for i, num in enumerate(nums):
-            complementIndex: int | None = complements.get(target - num)
-
-            if complementIndex is not None:
+        for index, num in enumerate(nums):
+            complement_index = complements.get(target - num)
+            if complement_index is not None:
                 # Solution found.
-                return [complementIndex, i]
+                return [complement_index, index]
 
             # Keep track of the complement and its index.
-            complements[num] = i
+            complements[num] = index
 
         # No solution found.
         return None
